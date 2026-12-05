@@ -20,7 +20,7 @@ RAIDZやRAIDZ2についての詳細は、[RAIDを導入する前に考えるこ�
 # zpool list upool
 NAME    SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
 upool     7G  1.25G  5.75G        -         -     0%    17%  1.00x    ONLINE  -
-# zpool destory upool
+# zpool destroy upool
 # zpool list upool
 cannot open 'upool': no such pool
 #
