@@ -33,7 +33,7 @@ cannot open 'upool': no such pool
 USBメモリの準備ができたら、次のコマンドでRAIDZ2を構成します。[RAIDZを構成するコマンド](https://qiita.com/belgianbeer/items/156251d0675d456c2207#raidz-%E3%82%92%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B)の`raidz`の部分を`raidz2`に変更するだけです。
 
 ```console
-# zpool create -O atime=off -O compression=lz4 -f upool raidz2 gpt/usb0 gpt/usb1 gpt/usb2 gpt/usb3
+# zpool create -O atime=off -O compression=lz4 upool raidz2 gpt/usb0 gpt/usb1 gpt/usb2 gpt/usb3
 #
 ```
 
@@ -320,4 +320,7 @@ errors: No known data errors
 - [USBメモリでZFS！](https://qiita.com/belgianbeer/items/156251d0675d456c2207)
 - [USBメモリでZFS！ その2 RAIDZを壊して修復してみる](https://qiita.com/belgianbeer/items/9726a3e8be624c4cedf2)
 - [USBメモリでZFS！ その3 RAIDZ2を試してみる](https://qiita.com/belgianbeer/items/035227ac9cc3e59747da)
+- [USBメモリでZFS！ その4 ミラーリングを試してみる](https://qiita.com/belgianbeer/items/d5e783856d2bbe7ba675)
+- [USBメモリでZFS！ その5 ストライピングを試してみる](https://qiita.com/belgianbeer/items/b5657c8cfd69d4f3c298)
+- [USBメモリでZFS！ その6 ストライピングとの合わせ技](https://qiita.com/belgianbeer/items/a203f893b0c7c71be7e5)
 - 続く

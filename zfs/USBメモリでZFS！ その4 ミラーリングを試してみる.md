@@ -14,7 +14,7 @@ USBメモリでZFS！のシリーズも今回で4回目となります。今ま�
 [^init]:USBメモリの初期化については、本シリーズ初回の「[USBメモリでZFS！](https://qiita.com/belgianbeer/items/156251d0675d456c2207)」の記事を参照してください。もし以前にテストで作ったプールが残っているのであれば、一旦`zpool destroy`で破棄します。
 
 ```sh
-# zpool create -O atime=off -O compression=lz4 -f upool mirror gpt/usb0 gpt/usb1
+# zpool create -O atime=off -O compression=lz4 upool mirror gpt/usb0 gpt/usb1
 # zpool list -v upool
 NAME           SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
 upool         1.75G   141K  1.75G        -         -     1%     0%  1.00x    ONLINE  -
@@ -23,7 +23,19 @@ upool         1.75G   141K  1.75G        -         -     1%     0%  1.00x    ONL
     gpt/usb1  1.84G      -      -        -         -      -      -      -    ONLINE        -
 ```
 
-ミラーリングの場合、ストレージ容量は元のUSBメモリのサイズのままになりますから、この通り1.75GBのプールになります。
+Linuxの場合はデバイス名が変わり、次のようになります。
+
+```sh
+# zpool create -O atime=off -O compression=lz4 upool mirror disk/by-partlabel/usb0 disk/by-partlabel/usb1
+# zpool list -v upool
+NAME         SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
+upool       1.75G   144K  1.75G        -         -     1%     0%  1.00x    ONLINE  -
+  mirror-0  1.75G   144K  1.75G        -         -     1%  0.00%      -    ONLINE
+    usb0    1.84G      -      -        -         -      -      -      -    ONLINE
+    usb1    1.84G      -      -        -         -      -      -      -    ONLINE
+```
+
+ミラーリングではプールの容量は元のUSBメモリのサイズのままになりますから、この通り1.75GBとなります。
 
 RAIDZやRAIDZ2ではプールを作成時点で必要な数のストレージを用意しないと構成できないですが、ミラーリングであれば単純なシングル構成で運用を始めたZFSプールに、後からストレージを追加して構成できます。次はその作成例で、すでに1台で構成したプールがある場合を例にしてみます。
 
@@ -56,7 +68,7 @@ upool         1.75G   212K  1.75G        -         -     1%     0%  1.00x    ONL
 作り方は簡単で、次のようにストレージを3台組み合わせるだけです。もしプールが残っているなら、一旦`zpool destroy upool`でプールを廃棄してから試します。
 
 ```sh
-# zpool create -O atime=off -O compression=lz4 -f upool mirror gpt/usb0 gpt/usb1 gpt/usb2
+# zpool create -O atime=off -O compression=lz4 upool mirror gpt/usb0 gpt/usb1 gpt/usb2
 ```
 
 ZFSではすでに構成済のミラーリングに対して3台目のストレージを追加する方法もあります。
@@ -112,4 +124,6 @@ upool         1.75G  1.08M  1.75G        -         -     5%     0%  1.00x    ONL
 - [USBメモリでZFS！ その2 RAIDZを壊して修復してみる](https://qiita.com/belgianbeer/items/9726a3e8be624c4cedf2)
 - [USBメモリでZFS！ その3 RAIDZ2を試してみる](https://qiita.com/belgianbeer/items/035227ac9cc3e59747da)
 - [USBメモリでZFS！ その4 ミラーリングを試してみる](https://qiita.com/belgianbeer/items/d5e783856d2bbe7ba675)
+- [USBメモリでZFS！ その5 ストライピングを試してみる](https://qiita.com/belgianbeer/items/b5657c8cfd69d4f3c298)
+- [USBメモリでZFS！ その6 ストライピングとの合わせ技](https://qiita.com/belgianbeer/items/a203f893b0c7c71be7e5)
 - 続く
