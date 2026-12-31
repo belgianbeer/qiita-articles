@@ -286,4 +286,4 @@ Linux:
 - [USBメモリでZFS！ その4 ミラーリングを試してみる](https://qiita.com/belgianbeer/items/d5e783856d2bbe7ba675)
 - [USBメモリでZFS！ その5 ストライピングを試してみる](https://qiita.com/belgianbeer/items/b5657c8cfd69d4f3c298)
 - [USBメモリでZFS！ その6 ストライピングとの合わせ技](https://qiita.com/belgianbeer/items/a203f893b0c7c71be7e5)
-- 続く
+- [USBメモリでZFS！ その7 ミラーリングの分離](https://qiita.com/belgianbeer/items/bd852a4c1c3ab21a76bb)

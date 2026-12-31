@@ -23,10 +23,10 @@ upool         1.75G   141K  1.75G        -         -     1%     0%  1.00x    ONL
     gpt/usb1  1.84G      -      -        -         -      -      -      -    ONLINE        -
 ```
 
-Linuxの場合はデバイス名が変わり、次のようになります。
+Linuxの場合はデバイス名が変わり、GPTのパーティションのラベル名だけでよいので次のようになります。
 
 ```sh
-# zpool create -O atime=off -O compression=lz4 upool mirror disk/by-partlabel/usb0 disk/by-partlabel/usb1
+# zpool create -O atime=off -O compression=lz4 upool mirror usb0 usb1
 # zpool list -v upool
 NAME         SIZE  ALLOC   FREE  CKPOINT  EXPANDSZ   FRAG    CAP  DEDUP    HEALTH  ALTROOT
 upool       1.75G   144K  1.75G        -         -     1%     0%  1.00x    ONLINE  -
@@ -126,4 +126,4 @@ upool         1.75G  1.08M  1.75G        -         -     5%     0%  1.00x    ONL
 - [USBメモリでZFS！ その4 ミラーリングを試してみる](https://qiita.com/belgianbeer/items/d5e783856d2bbe7ba675)
 - [USBメモリでZFS！ その5 ストライピングを試してみる](https://qiita.com/belgianbeer/items/b5657c8cfd69d4f3c298)
 - [USBメモリでZFS！ その6 ストライピングとの合わせ技](https://qiita.com/belgianbeer/items/a203f893b0c7c71be7e5)
-- 続く
+- [USBメモリでZFS！ その7 ミラーリングの分離](https://qiita.com/belgianbeer/items/bd852a4c1c3ab21a76bb)
